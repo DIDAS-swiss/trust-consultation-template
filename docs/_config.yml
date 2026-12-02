@@ -1,0 +1,14 @@
+# Jekyll-Konfiguration der Website. Angaben der Trägerorganisation stehen nicht
+# hier, sondern in config/instanz.yml; scripts/instanz.py build legt sie als
+# _data/gen_instanz.json ab (Ziff. 1.3).
+markdown: kramdown
+kramdown:
+  input: GFM
+lang: de
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - README.md

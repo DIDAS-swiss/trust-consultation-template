@@ -1,0 +1,14 @@
+scheme:
+  name: NOGA 2025
+sections:
+  - letter: G
+    title: Wholesale and retail trade
+  - letter: Q
+    title: Education
+divisions:
+  - code: "47"
+    title: Retail trade, except of motor vehicles and motorcycles
+    section: G
+  - code: "85"
+    title: Education
+    section: Q

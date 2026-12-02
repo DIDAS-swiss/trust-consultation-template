@@ -1,0 +1,9 @@
+# Freigabeberechtigungen je Verzeichnis. Die Trägerorganisation ersetzt die
+# Platzhalter durch ihre Teams, z. B. @organisation/team.
+*                 @DIDAS-swiss/use-case-curators
+/config/          @DIDAS-swiss/use-case-curators
+/docs/            @DIDAS-swiss/use-case-curators
+/beitraege/       @DIDAS-swiss/use-case-curators
+/shared/          @DIDAS-swiss/use-case-curators
+/.github/         @DIDAS-swiss/use-case-curators
+/scripts/         @DIDAS-swiss/use-case-curators

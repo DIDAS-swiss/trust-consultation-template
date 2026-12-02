@@ -1,0 +1,49 @@
+# Erzeugt von scripts/instanz.py forms aus config/instanz.yml. Nicht von Hand ändern.
+name: Glossarbegriff
+description: Neuer oder geänderter Begriff
+title: '[Begriff] '
+labels:
+- glossar
+body:
+- type: markdown
+  attributes:
+    value: '**Hinweis:** Tragen Sie keine vertraulichen Geschäftsinformationen und keine echten Personendaten ein. Das Issue ist für alle sichtbar, die das Repository sehen. Vertrauliches gehört in den geschlossenen Austausch der Teilnehmenden.'
+- type: dropdown
+  id: anwendungsfall
+  attributes:
+    label: Anwendungsfall
+    options:
+    - Allgemein
+    description: Der Anwendungsfall des Vorhabens, auf den sich der Beitrag bezieht.
+  validations:
+    required: true
+- type: dropdown
+  id: aenderungsart
+  attributes:
+    label: Art
+    options:
+    - Neuer Begriff
+    - Änderung eines Begriffs
+  validations:
+    required: true
+- type: input
+  id: begriff
+  attributes:
+    label: Begriff
+    description: Der Begriff in der Grundform.
+  validations:
+    required: true
+- type: textarea
+  id: definition
+  attributes:
+    label: Definition
+    description: Ein Satz, ohne den Begriff selbst zu verwenden.
+  validations:
+    required: true
+- type: textarea
+  id: quellen
+  attributes:
+    label: Quellen
+    description: Norm, Rechtsgrundlage oder Publikation, mit Fundstelle.
+  validations:
+    required: true

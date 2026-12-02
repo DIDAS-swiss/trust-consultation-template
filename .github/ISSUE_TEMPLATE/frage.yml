@@ -1,0 +1,40 @@
+# Erzeugt von scripts/instanz.py forms aus config/instanz.yml. Nicht von Hand ändern.
+name: Frage
+description: Frage an die Trägerorganisation oder an DIDAS
+title: '[Frage] '
+labels:
+- frage
+body:
+- type: markdown
+  attributes:
+    value: '**Hinweis:** Tragen Sie keine vertraulichen Geschäftsinformationen und keine echten Personendaten ein. Das Issue ist für alle sichtbar, die das Repository sehen. Vertrauliches gehört in den geschlossenen Austausch der Teilnehmenden.'
+- type: dropdown
+  id: anwendungsfall
+  attributes:
+    label: Anwendungsfall
+    options:
+    - Allgemein
+    description: Der Anwendungsfall des Vorhabens, auf den sich der Beitrag bezieht.
+  validations:
+    required: true
+- type: dropdown
+  id: adressat
+  attributes:
+    label: Gerichtet an
+    options:
+    - Trägerorganisation
+    - DIDAS
+  validations:
+    required: true
+- type: textarea
+  id: frage
+  attributes:
+    label: Frage
+    description: Eine Frage je Issue. Die Antwort gilt für alle Teilnehmenden.
+  validations:
+    required: true
+- type: textarea
+  id: kontext
+  attributes:
+    label: Bezug
+    description: Seite, Abschnitt oder Dokument, auf das sich die Frage bezieht.

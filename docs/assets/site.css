@@ -1,0 +1,30 @@
+/* Layout nach den Websites der DIDAS-Repositories (Ziff. 4.9). Farben aus
+   config/instanz.yml über --primaer und --sekundaer. */
+:root { --text: #1d2125; --grau: #f1f3f5; --linie: #dee2e6; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); line-height: 1.55; }
+a { color: var(--primaer); }
+.masthead { border-bottom: 1px solid var(--linie); }
+.masthead .bar { display: flex; align-items: center; gap: 1rem; max-width: 72rem; margin: 0 auto; padding: .8rem 1rem; }
+.masthead .logo img { height: 2.6rem; display: block; }
+.masthead .id { flex: 1; }
+.masthead .org { margin: 0; font-size: .85rem; color: var(--sekundaer); }
+.masthead .titel { margin: 0; font-weight: 600; }
+.masthead .repo { font-size: .9rem; }
+.nav { display: flex; flex-wrap: wrap; gap: .2rem 1rem; max-width: 72rem; margin: 0 auto; padding: .4rem 1rem .7rem; }
+.nav a { text-decoration: none; color: var(--sekundaer); font-size: .95rem; }
+.nav a[aria-current="page"] { color: var(--primaer); font-weight: 600; }
+.inhalt { max-width: 72rem; margin: 0 auto; padding: 1rem; }
+.fuss { border-top: 1px solid var(--linie); color: var(--sekundaer); font-size: .85rem; padding: 1rem; text-align: center; }
+.aktionen { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1.5rem; }
+.knopf { display: inline-block; padding: .45rem .8rem; border: 1px solid var(--primaer); border-radius: .3rem; text-decoration: none; }
+.knopf .ziel { font-size: .75rem; color: var(--sekundaer); }
+table { border-collapse: collapse; width: 100%; margin: .8rem 0; }
+th, td { border-bottom: 1px solid var(--linie); padding: .4rem .5rem; text-align: left; vertical-align: top; }
+th { background: var(--grau); }
+.hinweis { background: var(--grau); padding: .6rem .8rem; border-left: 3px solid var(--primaer); }
+.meta dt { font-weight: 600; margin-top: .4rem; }
+.meta dd { margin-left: 0; }
+.stufe { font-family: ui-monospace, monospace; background: var(--grau); padding: 0 .3rem; }
+.offen { color: var(--sekundaer); font-style: italic; }
+@media (max-width: 40rem) { .masthead .bar { flex-wrap: wrap; } }

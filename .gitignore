@@ -1,0 +1,12 @@
+# erzeugt von scripts/instanz.py build
+docs/_data/gen_*.json
+docs/eintraege/
+docs/vorlagen/
+docs/assets/logo.*
+docs/_site/
+_site/
+.jekyll-cache/
+# Arbeitskopien der Workflows
+.zentral/
+.vorlage/
+__pycache__/

@@ -1,0 +1,74 @@
+# Erzeugt von scripts/instanz.py forms aus config/instanz.yml. Nicht von Hand ändern.
+name: Use Case
+description: Vorschlag eines neuen Anwendungsfalls
+title: '[Use Case] '
+labels:
+- use-case
+body:
+- type: markdown
+  attributes:
+    value: '**Hinweis:** Tragen Sie keine vertraulichen Geschäftsinformationen und keine echten Personendaten ein. Das Issue ist für alle sichtbar, die das Repository sehen. Vertrauliches gehört in den geschlossenen Austausch der Teilnehmenden.'
+- type: dropdown
+  id: anwendungsfall
+  attributes:
+    label: Anwendungsfall
+    options:
+    - Allgemein
+    description: Der Anwendungsfall des Vorhabens, auf den sich der Beitrag bezieht.
+  validations:
+    required: true
+- type: input
+  id: titel
+  attributes:
+    label: Titel
+    description: Eine Prüfentscheidung, z. B. «Berechtigung beim Zutritt prüfen».
+  validations:
+    required: true
+- type: textarea
+  id: zusammenfassung
+  attributes:
+    label: Zusammenfassung
+    description: '40 bis 70 Wörter: wer entscheidet was, gestützt auf welche Angaben.'
+  validations:
+    required: true
+- type: input
+  id: pruefstelle
+  attributes:
+    label: Prüfstelle (Rolle)
+    description: Die prüfende Stelle als Rolle, z. B. «Zutrittskontrolle».
+  validations:
+    required: true
+- type: dropdown
+  id: pruefstellen_frage
+  attributes:
+    label: Frage der Prüfstelle
+    options:
+    - 'identity: Wer sind Sie?'
+    - 'qualification: Was dürfen oder können Sie?'
+    - 'attestation: Trifft diese Angabe zu?'
+    - 'permission: Sind Sie berechtigt, etwas zu tun oder zu erhalten?'
+    - 'membership: Gehören Sie zu einer Gruppe?'
+  validations:
+    required: true
+- type: textarea
+  id: fakten
+  attributes:
+    label: Zu beweisende Angaben
+    description: Eine Angabe je Zeile, keine Dokumente.
+  validations:
+    required: true
+- type: textarea
+  id: credentials
+  attributes:
+    label: Credentials
+    description: Welche Credentials die Angaben liefern, soweit bekannt.
+- type: input
+  id: sektoren
+  attributes:
+    label: Sektoren
+    description: Zweistellige Abteilungen nach ISIC/NOGA, durch Komma getrennt, z. B. 47.
+- type: textarea
+  id: quellen
+  attributes:
+    label: Quellen
+    description: Eine Quelle je Zeile, mit Link.

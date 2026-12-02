@@ -1,0 +1,38 @@
+# Erzeugt von scripts/instanz.py forms aus config/instanz.yml. Nicht von Hand ändern.
+name: Fehler
+description: Fehler in Inhalt oder Website
+title: '[Fehler] '
+labels:
+- fehler
+body:
+- type: markdown
+  attributes:
+    value: '**Hinweis:** Tragen Sie keine vertraulichen Geschäftsinformationen und keine echten Personendaten ein. Das Issue ist für alle sichtbar, die das Repository sehen. Vertrauliches gehört in den geschlossenen Austausch der Teilnehmenden.'
+- type: dropdown
+  id: anwendungsfall
+  attributes:
+    label: Anwendungsfall
+    options:
+    - Allgemein
+    description: Der Anwendungsfall des Vorhabens, auf den sich der Beitrag bezieht.
+  validations:
+    required: true
+- type: input
+  id: ort
+  attributes:
+    label: Ort
+    description: URL oder Datei, in der der Fehler auftritt.
+  validations:
+    required: true
+- type: textarea
+  id: beschreibung
+  attributes:
+    label: Beschreibung
+    description: Was falsch ist.
+  validations:
+    required: true
+- type: textarea
+  id: erwartet
+  attributes:
+    label: Erwartet
+    description: Was richtig wäre, mit Quelle, wo nötig.

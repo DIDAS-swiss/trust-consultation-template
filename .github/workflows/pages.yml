@@ -1,0 +1,50 @@
+# Website erzeugen und veröffentlichen (Kapitel 4, Ziff. 4.1). Vorher werden die
+# Formulare aus config/instanz.yml erzeugt; weichen sie ab, werden sie auf main
+# nachgeführt (Ziff. 1.3: Angaben nur in der Konfiguration).
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - name: Formulare aus der Konfiguration
+        run: |
+          python3 scripts/instanz.py forms
+          if ! git diff --quiet -- .github/ISSUE_TEMPLATE; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/ISSUE_TEMPLATE
+            git commit -m "Formulare aus config/instanz.yml nachgeführt"
+            git push
+          fi
+      - name: Daten der Website
+        run: python3 scripts/instanz.py build
+      - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

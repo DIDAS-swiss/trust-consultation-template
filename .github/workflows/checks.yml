@@ -1,0 +1,31 @@
+# Prüfung von Konfiguration, Formularen, Front Matter, Schreibschutz, Links und
+# Schreibregeln (Kapitel 7); dazu die Abnahmeprüfung (harness/).
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - name: Prüfungen
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            python3 scripts/checks.py --base "origin/$BASE_REF" --head-branch "$HEAD_REF"
+          else
+            python3 scripts/checks.py
+          fi
+      - name: Abnahmeprüfung
+        run: python3 -m unittest discover -s harness -v

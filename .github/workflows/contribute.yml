@@ -1,0 +1,35 @@
+# Abgleich dezentral zu zentral (Ziff. 6.3, 6a.3): Pull Requests und Evidenz-Anträge
+# in den zentralen Repositories. Ohne GitHub App wird nur geplant.
+name: contribute
+on:
+  push:
+    branches: [main]
+    paths: ["beitraege/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contribute:
+    runs-on: ubuntu-latest
+    env:
+      HAS_APP: ${{ secrets.SYNC_APP_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - id: app
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.SYNC_APP_ID }}
+          private-key: ${{ secrets.SYNC_APP_KEY }}
+          owner: DIDAS-swiss
+      - name: Trust-Flow-Repository für die Sektor-Verzeichnisse
+        run: |
+          tf=$(python3 -c "import yaml;print(yaml.safe_load(open('config/instanz.yml'))['zentral']['trustflow']['repository'])")
+          git clone --depth 1 "https://github.com/$tf" .zentral/trustflow
+      - name: Beiträge einreichen
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 scripts/contribute.py

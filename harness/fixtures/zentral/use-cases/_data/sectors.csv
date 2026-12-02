@@ -1,0 +1,7 @@
+id,level,notation,label,broader
+ISIC-G,section,G,Wholesale and retail trade,
+ISIC-46,division,46,"Wholesale trade, except of motor vehicles and motorcycles",ISIC-G
+ISIC-47,division,47,Retail trade,ISIC-G
+ISIC-4711,class,4711,Non-specialized retail sale with food predominating,ISIC-47
+ISIC-Q,section,Q,Education,
+ISIC-85,division,85,Education,ISIC-Q

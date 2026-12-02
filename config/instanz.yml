@@ -1,0 +1,74 @@
+# Konfiguration der Instanz.
+#
+# Eine Trägerorganisation passt nur diese Datei an (Ziff. 1.3 der Vorgabe).
+# Nach einer Änderung erzeugt der Workflow «pages» Formulare und Website neu.
+# Lokal: python3 scripts/instanz.py forms && python3 scripts/instanz.py build
+
+# true nur im Vorlage-Repository. Die Prüfung lehnt dort Inhalte einer
+# Trägerorganisation ab (siehe «verbotene_inhalte» in scripts/checks.py).
+ist_vorlage: true
+
+traegerorganisation:
+  name: Trägerorganisation
+  kurzname: TO
+  website: ""
+  logo: assets/logo.svg          # Datei unter assets/; Austausch ohne Codeänderung
+  farben:
+    primaer: "#0b7285"
+    sekundaer: "#495057"
+
+instanz:
+  kennung: vorlage               # Kurzbezeichnung, zugleich Kennung der Markierung (kontexte)
+  titel: Arbeitsraum Vertrauensinfrastruktur
+  beschreibung: Offener Arbeitsraum für eine Konsultation oder ein Vorhaben zur Vertrauensinfrastruktur.
+  repository: DIDAS-swiss/consultation-template   # owner/name dieser Instanz
+
+sprachen: [de]
+
+kontakt:
+  email: kontakt@example.org
+  hinweis: Die Annahme der Teilnahmebedingungen erfolgt per E-Mail an diese Adresse.
+
+# Das Template Repository, aus dem die Instanz erzeugt wurde (Ziff. 1.7).
+vorlage:
+  repository: DIDAS-swiss/consultation-template
+  zweig: main
+
+# Die zentralen Repositories (Kapitel 2, «Zentrale Repositories»).
+zentral:
+  use_cases:
+    repository: DIDAS-swiss/use-case-repository
+    website: https://didas-swiss.github.io/use-case-repository/
+    project_board: https://github.com/orgs/DIDAS-swiss/projects/6
+  trustflow:
+    repository: DIDAS-swiss/Trust-Flow-Diagram-Repository
+    website: https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository
+  glossar:
+    repository: DIDAS-swiss/didas-glossary
+    website: https://didas-swiss.github.io/didas-glossary/
+
+# Sektoren nach Ziff. 6.2: zweistellige Abteilungen nach ISIC Rev. 5 / NOGA 2025,
+# z. B. "47" (Detailhandel). Gültige Werte: shared/sektoren.csv.
+sektoren: []
+
+# Zentrale Einträge, die nicht übernommen werden (Ziff. 6.2a), als
+# <art>/<id>, z. B. use-cases/beispiel-id.
+ausschluesse: []
+
+# Auswahlwerte des Pflichtfelds «Anwendungsfall» in allen Formularen (Ziff. 5.3).
+anwendungsfaelle:
+  - Allgemein
+
+# Quellen, auf die die Website verweist (Ziff. 4.4). Leer: die Website nennt
+# die Quelle ohne Link. Vor der Veröffentlichung prüfen.
+quellen:
+  oecd_sandbox_toolkit: ""       # OECD (2025), Regulatory Sandbox Toolkit
+
+# Ziel der Schaltflächen nach Ziff. 4.8: instanz oder zentral.
+aktionen:
+  use_case: instanz
+  credential: zentral
+  aenderung: zentral
+  glossar: instanz
+  trustflow: zentral
+  frage: instanz

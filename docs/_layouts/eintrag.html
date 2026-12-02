@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- assign i = site.data.gen_instanz -%}
+{%- assign e = site.data.gen_shared[page.art] | where: "id", page.eintrag_id | first -%}
+<h1>{{ e.titel }}</h1>
+<p class="hinweis">Kopie aus dem zentralen Repository, Stand {{ e.geaendert }}, Version <code>{{ e.version }}</code>.
+  Änderungen erfolgen im zentralen Repository, nicht hier (Ziff. 6.5).</p>
+<dl class="meta">
+  {%- if e.stufe -%}
+  <dt>Stufe (zentral)</dt><dd><span class="stufe">{{ e.stufe }}</span> · <a href="{{ e.link }}">zentraler Eintrag</a></dd>
+  {%- endif -%}
+  {%- if e.status_instanz != "" -%}
+  <dt>Status in dieser Instanz</dt><dd>{{ e.status_instanz }}</dd>
+  {%- endif -%}
+  {%- if e.status_zentral -%}<dt>Status (zentral)</dt><dd>{{ e.status_zentral }}</dd>{%- endif -%}
+  {%- if e.sektoren.size > 0 -%}<dt>Sektoren</dt><dd>{{ e.sektoren | join: ", " }}</dd>{%- endif -%}
+  {%- if e.pruefstelle != "" and e.pruefstelle -%}<dt>Prüfstelle</dt><dd>{{ e.pruefstelle }}{% if e.pruefstellen_frage != "" %} ({{ e.pruefstellen_frage }}){% endif %}</dd>{%- endif -%}
+  {%- if e.angebot -%}<dt>Angebot</dt><dd>{{ e.angebot }}</dd>{%- endif -%}
+  {%- if e.credentials.size > 0 -%}<dt>Credentials</dt><dd>{% for c in e.credentials %}<a href="{{ '/eintraege/credentials/' | append: c | append: '.html' | relative_url }}">{{ c }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>{%- endif -%}
+  {%- if e.flows.size > 0 -%}<dt>Flows</dt><dd>{{ e.flows | join: ", " }}</dd>{%- endif -%}
+  {%- if e.use_cases.size > 0 -%}<dt>Use Cases</dt><dd>{% for u in e.use_cases %}<a href="{{ '/eintraege/use-cases/' | append: u | append: '.html' | relative_url }}">{{ u }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>{%- endif -%}
+  {%- if e.trust_flows.size > 0 -%}<dt>Trust Flows (Verweise)</dt><dd>{{ e.trust_flows | join: ", " }}</dd>{%- endif -%}
+  <dt>Quelle</dt><dd><code>{{ e.quelle }}</code></dd>
+</dl>
+{{ content }}
+<p>
+  <a class="knopf" href="{{ e.link }}">Zentraler Eintrag</a>
+  {%- if e.formular_aenderung != "" %} <a class="knopf" href="{{ e.formular_aenderung }}">Änderung oder Aufstieg der Stufe beantragen</a>{% endif %}
+</p>

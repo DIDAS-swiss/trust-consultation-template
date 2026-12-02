@@ -1,0 +1,42 @@
+# Änderungen der Vorlage übernehmen (Ziff. 1.7). Läuft nur in Instanzen.
+name: template-sync
+on:
+  schedule:
+    - cron: "41 5 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - name: Vorlage lesen
+        id: v
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import yaml
+          c = yaml.safe_load(open("config/instanz.yml"))
+          print(f"skip={'true' if c.get('ist_vorlage') else 'false'}")
+          print(f"repo={c['vorlage']['repository']}")
+          print(f"ref={c['vorlage'].get('zweig', 'main')}")
+          PY
+      - if: steps.v.outputs.skip == 'false'
+        uses: actions/checkout@v4
+        with: { repository: "${{ steps.v.outputs.repo }}", ref: "${{ steps.v.outputs.ref }}", path: .vorlage }
+      - if: steps.v.outputs.skip == 'false'
+        run: python3 scripts/template_sync.py --vorlage .vorlage
+      - if: steps.v.outputs.skip == 'false'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: automation/template-sync
+          commit-message: Änderungen der Vorlage übernommen
+          title: Änderungen der Vorlage übernommen
+          body: |
+            Dateien der Vorlage nach `.github/vorlage-dateien.txt`, erzeugt von template-sync.yml (Ziff. 1.7).
+            Konfiguration und Inhalte der Instanz sind unverändert.
+          delete-branch: true

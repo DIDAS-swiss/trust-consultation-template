@@ -1,0 +1,18 @@
+# Erzeugt von scripts/instanz.py forms aus config/instanz.yml. Nicht von Hand ändern.
+blank_issues_enabled: false
+contact_links:
+- name: 'Use-Case-Repository: Use-case candidate'
+  url: https://github.com/DIDAS-swiss/use-case-repository/issues/new?template=use-case-candidate.yml
+  about: Use Case direkt im zentralen Katalog erfassen.
+- name: 'Use-Case-Repository: Credential need / supply signal'
+  url: https://github.com/DIDAS-swiss/use-case-repository/issues/new?template=credential-signal.yml
+  about: Bedarf oder Angebot eines Credentials melden.
+- name: 'Use-Case-Repository: Change to an entry'
+  url: https://github.com/DIDAS-swiss/use-case-repository/issues/new?template=change-entry.yml
+  about: Bestehenden Eintrag ändern oder Aufstieg der Stufe beantragen.
+- name: 'DIDAS-Glossar: New term'
+  url: https://github.com/DIDAS-swiss/didas-glossary/issues/new?template=new-term.yml
+  about: Begriff direkt im zentralen Glossar vorschlagen.
+- name: 'Trust-Flow-Repository: New flow'
+  url: https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/issues/new?template=new-flow.yml
+  about: Trust Flow vorschlagen oder ändern.

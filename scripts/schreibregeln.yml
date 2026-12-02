@@ -1,0 +1,31 @@
+# Automatisch prüfbarer Teil der Schreibregeln (Kapitel 9 der Vorgabe, CONTRIBUTING.md).
+# checks.py lehnt diese Zeichen und Wendungen in deutschen Texten ab, auch in
+# erzeugten Dateien (Ziff. 9.4). Gross- und Kleinschreibung wird nicht unterschieden.
+zeichen:
+  - "ß"
+wendungen:
+  # rhetorische Gegenüberstellungen
+  - "nicht nur"
+  - "sondern auch"
+  # Füllformulierungen und einleitende Absicherungen
+  - "an dieser Stelle"
+  - "es ist wichtig zu"
+  - "es sei darauf hingewiesen"
+  - "grundsätzlich gilt"
+  - "im Grunde"
+  - "selbstverständlich"
+  # wertende Adjektive ohne Beleg und Schlagworte
+  - "innovativ"
+  - "nahtlos"
+  - "ganzheitlich"
+  - "zukunftsweisend"
+  - "bahnbrechend"
+  - "spannend"
+# Geprüfte Pfade (Glob, relativ zur Wurzel). shared/ enthält zentrale Inhalte
+# und wird im zentralen Repository geprüft.
+pfade:
+  - "*.md"
+  - "docs/**/*.md"
+  - "vorlagen/*.md"
+  - "beitraege/**/*.md"
+  - ".github/ISSUE_TEMPLATE/*.yml"

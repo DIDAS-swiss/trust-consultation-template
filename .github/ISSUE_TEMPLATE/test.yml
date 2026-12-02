@@ -1,0 +1,50 @@
+# Erzeugt von scripts/instanz.py forms aus config/instanz.yml. Nicht von Hand ändern.
+name: Testplan
+description: Anmeldung eines Tests in der Sandbox
+title: '[Test] '
+labels:
+- test
+body:
+- type: markdown
+  attributes:
+    value: '**Hinweis:** Tragen Sie keine vertraulichen Geschäftsinformationen und keine echten Personendaten ein. Das Issue ist für alle sichtbar, die das Repository sehen. Vertrauliches gehört in den geschlossenen Austausch der Teilnehmenden.'
+- type: dropdown
+  id: anwendungsfall
+  attributes:
+    label: Anwendungsfall
+    options:
+    - Allgemein
+    description: Der Anwendungsfall des Vorhabens, auf den sich der Beitrag bezieht.
+  validations:
+    required: true
+- type: textarea
+  id: ziel
+  attributes:
+    label: Ziel des Tests
+    description: Was der Test zeigen soll, als prüfbare Aussage.
+  validations:
+    required: true
+- type: textarea
+  id: ablauf
+  attributes:
+    label: Ablauf
+    description: 'Nach vorlagen/testplan.md: Schritte, Rollen, erwartetes Ergebnis.'
+  validations:
+    required: true
+- type: input
+  id: zeitraum
+  attributes:
+    label: Zeitraum
+    description: Geplanter Beginn und geplantes Ende.
+  validations:
+    required: true
+- type: dropdown
+  id: personendaten
+  attributes:
+    label: Personendaten
+    options:
+    - Keine Personendaten
+    - Nur Testdaten
+    - Echte Personendaten nach vorlagen/testkonzept-personendaten.md
+  validations:
+    required: true
