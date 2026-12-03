@@ -6,7 +6,7 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, san
 a { color: var(--primaer); }
 .masthead { border-bottom: 1px solid var(--linie); }
 .masthead .bar { display: flex; align-items: center; gap: 1rem; max-width: 72rem; margin: 0 auto; padding: .8rem 1rem; }
-.masthead .logo img { height: 2.6rem; display: block; }
+.masthead .logo img { height: 3.6rem; max-width: 16rem; object-fit: contain; display: block; }
 .masthead .id { flex: 1; }
 .masthead .org { margin: 0; font-size: .85rem; color: var(--sekundaer); }
 .masthead .titel { margin: 0; font-weight: 600; }
