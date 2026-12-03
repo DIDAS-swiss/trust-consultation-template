@@ -21,7 +21,7 @@ instanz:
   kennung: vorlage               # Kurzbezeichnung, zugleich Kennung der Markierung (kontexte)
   titel: Arbeitsraum Vertrauensinfrastruktur
   beschreibung: Offener Arbeitsraum für eine Konsultation oder ein Vorhaben zur Vertrauensinfrastruktur.
-  repository: DIDAS-swiss/consultation-template   # owner/name dieser Instanz
+  repository: DIDAS-swiss/trust-consultation-template   # owner/name dieser Instanz
 
 sprachen: [de]
 
@@ -31,7 +31,7 @@ kontakt:
 
 # Das Template Repository, aus dem die Instanz erzeugt wurde (Ziff. 1.7).
 vorlage:
-  repository: DIDAS-swiss/consultation-template
+  repository: DIDAS-swiss/trust-consultation-template
   zweig: main
 
 # Die zentralen Repositories (Kapitel 2, «Zentrale Repositories»).

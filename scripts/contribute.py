@@ -136,7 +136,7 @@ class GitHub:
     def api(self, method, path, body=None):
         req = urllib.request.Request(API + path, method=method, data=json.dumps(body).encode() if body is not None else None,
                                      headers={"Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json",
-                                              "User-Agent": "consultation-template contribute"})
+                                              "User-Agent": "trust-consultation-template contribute"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read() or b"null")
