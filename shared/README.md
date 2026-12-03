@@ -1,13 +1,12 @@
 # shared/
 
-Kopien von Einträgen aus den zentralen Repositories von DIDAS. Schreibgeschützt.
+Copies of entries from the central repositories of DIDAS. Read-only.
 
-- `use-cases/`, `use-cases/credentials/`: aus dem Use-Case-Repository
-- `trustflow/`: aus dem Trust-Flow-Diagram-Repository
-- `glossar/`: aus dem DIDAS-Glossar
-- `sektoren.csv`: gültige Sektoren (ISIC Rev. 5 / NOGA 2025) aus den zentralen Repositories
-- `abgleich.json`: Stand und Versionen des letzten Abgleichs
+- `use-cases/`, `use-cases/credentials/`: from the use-case repository
+- `trust-flows/`: from the Trust Flow Diagram Repository
+- `glossary/`: from the DIDAS Glossary
+- `sectors.csv`: valid sectors (ISIC Rev. 5 / NOGA 2025) from the central repositories
+- `sync.json`: date and versions of the last sync
 
-Nur der Workflow `sync-shared.yml` ändert diese Dateien (Ziff. 6.5 der Vorgabe).
-Änderungen an Einträgen gehen über `beitraege/` oder direkt an das zentrale
-Repository.
+Only the workflow `sync-shared.yml` changes these files (spec §6.5). Changes to entries
+go through `contributions/` or directly to the central repository.

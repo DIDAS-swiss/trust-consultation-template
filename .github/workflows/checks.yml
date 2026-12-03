@@ -1,5 +1,5 @@
-# Prüfung von Konfiguration, Formularen, Front Matter, Schreibschutz, Links und
-# Schreibregeln (Kapitel 7); dazu die Abnahmeprüfung (harness/).
+# Checks of configuration, issue forms, front matter, read-only paths, links and
+# writing rules (spec §7), plus the acceptance harness (harness/).
 name: checks
 on:
   pull_request:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pyyaml
-      - name: Prüfungen
+      - name: Checks
         env:
           EVENT: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
@@ -27,5 +27,5 @@ jobs:
           else
             python3 scripts/checks.py
           fi
-      - name: Abnahmeprüfung
+      - name: Acceptance harness
         run: python3 -m unittest discover -s harness -v

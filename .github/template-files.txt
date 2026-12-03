@@ -1,0 +1,15 @@
+# Paths owned by the template. template-sync.yml copies only these into an
+# instance (spec §1.7). Everything else belongs to the instance.
+.github/workflows/*
+.github/template-files.txt
+.github/pull_request_template.md
+scripts/*
+harness/*
+docs/_layouts/*
+docs/_includes/*
+docs/_config.yml
+docs/assets/site.css
+CONTRIBUTING.md
+LICENSE
+LICENSE-CONTENT
+.gitignore

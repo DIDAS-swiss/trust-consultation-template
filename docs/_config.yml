@@ -1,10 +1,10 @@
-# Jekyll-Konfiguration der Website. Angaben der Trägerorganisation stehen nicht
-# hier, sondern in config/instanz.yml; scripts/instanz.py build legt sie als
-# _data/gen_instanz.json ab (Ziff. 1.3).
+# Jekyll configuration of the website. Host-organisation settings are not here
+# but in config/instance.yml; scripts/instance.py build stores them as
+# _data/gen_instance.json (spec §1.3).
 markdown: kramdown
 kramdown:
   input: GFM
-lang: de
+lang: en
 defaults:
   - scope:
       path: ""

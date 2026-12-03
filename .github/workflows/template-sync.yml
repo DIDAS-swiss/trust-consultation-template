@@ -1,4 +1,4 @@
-# Änderungen der Vorlage übernehmen (Ziff. 1.7). Läuft nur in Instanzen.
+# Take over changes of the template (spec §1.7). Runs only in instances.
 name: template-sync
 on:
   schedule:
@@ -15,28 +15,28 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pyyaml
-      - name: Vorlage lesen
-        id: v
+      - name: Read the template from the configuration
+        id: t
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import yaml
-          c = yaml.safe_load(open("config/instanz.yml"))
-          print(f"skip={'true' if c.get('ist_vorlage') else 'false'}")
-          print(f"repo={c['vorlage']['repository']}")
-          print(f"ref={c['vorlage'].get('zweig', 'main')}")
+          c = yaml.safe_load(open("config/instance.yml"))
+          print(f"skip={'true' if c.get('is_template') else 'false'}")
+          print(f"repo={c['template']['repository']}")
+          print(f"ref={c['template'].get('branch', 'main')}")
           PY
-      - if: steps.v.outputs.skip == 'false'
+      - if: steps.t.outputs.skip == 'false'
         uses: actions/checkout@v4
-        with: { repository: "${{ steps.v.outputs.repo }}", ref: "${{ steps.v.outputs.ref }}", path: .vorlage }
-      - if: steps.v.outputs.skip == 'false'
-        run: python3 scripts/template_sync.py --vorlage .vorlage
-      - if: steps.v.outputs.skip == 'false'
+        with: { repository: "${{ steps.t.outputs.repo }}", ref: "${{ steps.t.outputs.ref }}", path: .template }
+      - if: steps.t.outputs.skip == 'false'
+        run: python3 scripts/template_sync.py --template .template
+      - if: steps.t.outputs.skip == 'false'
         uses: peter-evans/create-pull-request@v6
         with:
           branch: automation/template-sync
-          commit-message: Änderungen der Vorlage übernommen
-          title: Änderungen der Vorlage übernommen
+          commit-message: Changes of the template taken over
+          title: Changes of the template taken over
           body: |
-            Dateien der Vorlage nach `.github/vorlage-dateien.txt`, erzeugt von template-sync.yml (Ziff. 1.7).
-            Konfiguration und Inhalte der Instanz sind unverändert.
+            Files of the template per `.github/template-files.txt`, created by template-sync.yml (spec §1.7).
+            Configuration and content of the instance are unchanged.
           delete-branch: true

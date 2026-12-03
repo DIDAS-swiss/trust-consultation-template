@@ -1,0 +1,7 @@
+id,title,stage,sectors,summary,verifier,verifier_question,credentials_reused,credentials_new,glossary_terms,trust_flows,evidence_status,contexts
+shop-entry,Check entitlement at shop entry,signal,ISIC-47,A shop checks a membership card at entry.,shop,membership,membership-card,,verifier,retail/entry/entry-check,hypothesis,
+checkout-class,Check a voucher at a supermarket checkout,candidate,ISIC-4711,A supermarket checks a voucher.,supermarket,permission,,voucher,,,design,
+section-g,Check a trade licence in trade,signal,ISIC-G,A trader checks a licence.,trader,qualification,,,,,hypothesis,
+wholesale,Check a wholesale buyer,signal,ISIC-46,A wholesaler checks a buyer.,wholesaler,identity,,,,,hypothesis,
+school,Check a pupil card,signal,ISIC-85,A school checks a pupil card.,school,membership,,,,,hypothesis,
+marked,Check something marked for an instance,signal,ISIC-85,Marked for the test instance.,body,attestation,,,,,hypothesis,test-instance

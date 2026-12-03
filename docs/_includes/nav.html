@@ -1,5 +1,5 @@
-{%- assign seiten = "index|Start,ablauf|Ablauf,rollen|Rollen,teilnahme|Teilnahme,testplan|Testplan,vorhaben/|Vorhaben,use-cases|Use Cases,trustflows|Trust Flows,glossar|Glossar,vorlagen-uebersicht|Vorlagen,termine|Termine,swiyu|swiyu,kontakt|Kontakt" | split: "," -%}
-{%- for s in seiten -%}
+{%- assign pages_list = "index|Home,process|Process,roles|Roles,participation|Participation,test-plan|Test plan,project/|Project,use-cases|Use cases,trust-flows|Trust flows,glossary|Glossary,questions|Questions,templates-overview|Templates,schedule|Schedule,swiyu|swiyu,contact|Contact" | split: "," -%}
+{%- for s in pages_list -%}
   {%- assign t = s | split: "|" -%}
   {%- if t[0] == "index" -%}{%- assign href = "/" -%}{%- elsif t[0] contains "/" -%}{%- assign href = "/" | append: t[0] -%}{%- else -%}{%- assign href = "/" | append: t[0] | append: ".html" -%}{%- endif -%}
   <a href="{{ href | relative_url }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ t[1] }}</a>

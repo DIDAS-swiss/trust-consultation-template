@@ -1,0 +1,13 @@
+sector: education
+title: Education
+noga:
+  division: "85"
+  section: Q
+  scheme: NOGA 2025
+families:
+  - id: pupil-card
+    title: Pupil card
+    status: planned
+    flows:
+      - id: card-check
+        title: Check a pupil card

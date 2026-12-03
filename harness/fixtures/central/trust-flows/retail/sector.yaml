@@ -1,0 +1,14 @@
+sector: retail
+title: Retail
+noga:
+  division: "47"
+  section: G
+  scheme: NOGA 2025
+families:
+  - id: entry
+    title: Entry check
+    directory: Entry
+    status: in-progress
+    flows:
+      - id: entry-check
+        title: Check entitlement at entry

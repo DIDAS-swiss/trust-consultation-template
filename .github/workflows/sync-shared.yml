@@ -1,4 +1,4 @@
-# Abgleich zentral zu dezentral (Ziff. 6.2a), wöchentlich und manuell.
+# Sync from the central repositories to the instance (spec §6.2a), weekly and on demand.
 name: sync-shared
 on:
   schedule:
@@ -17,15 +17,15 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pyyaml
-      - name: Zentrale Repositories lesen
-        id: z
+      - name: Read the central repositories from the configuration
+        id: c
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import yaml
-          z = yaml.safe_load(open("config/instanz.yml"))["zentral"]
-          print(f"uc={z['use_cases']['repository']}")
-          print(f"tf={z['trustflow']['repository']}")
-          print(f"gl={z['glossar']['repository']}")
+          c = yaml.safe_load(open("config/instance.yml"))["central"]
+          print(f"uc={c['use_cases']['repository']}")
+          print(f"tf={c['trust_flows']['repository']}")
+          print(f"gl={c['glossary']['repository']}")
           PY
       - id: app
         if: env.HAS_APP == 'true'
@@ -35,20 +35,20 @@ jobs:
           private-key: ${{ secrets.SYNC_APP_KEY }}
           owner: DIDAS-swiss
       - uses: actions/checkout@v4
-        with: { repository: "${{ steps.z.outputs.uc }}", path: .zentral/use-cases, fetch-depth: 0, token: "${{ steps.app.outputs.token || github.token }}" }
+        with: { repository: "${{ steps.c.outputs.uc }}", path: .central/use-cases, fetch-depth: 0, token: "${{ steps.app.outputs.token || github.token }}" }
       - uses: actions/checkout@v4
-        with: { repository: "${{ steps.z.outputs.tf }}", path: .zentral/trustflow, fetch-depth: 0, token: "${{ steps.app.outputs.token || github.token }}" }
+        with: { repository: "${{ steps.c.outputs.tf }}", path: .central/trust-flows, fetch-depth: 0, token: "${{ steps.app.outputs.token || github.token }}" }
       - uses: actions/checkout@v4
-        with: { repository: "${{ steps.z.outputs.gl }}", path: .zentral/glossar, fetch-depth: 0, token: "${{ steps.app.outputs.token || github.token }}" }
-      - name: Abgleich
+        with: { repository: "${{ steps.c.outputs.gl }}", path: .central/glossary, fetch-depth: 0, token: "${{ steps.app.outputs.token || github.token }}" }
+      - name: Sync
         run: python3 scripts/sync_shared.py
       - uses: peter-evans/create-pull-request@v6
         with:
           branch: automation/sync-shared
           add-paths: shared
-          commit-message: Abgleich mit den zentralen Repositories
-          title: Abgleich mit den zentralen Repositories
+          commit-message: Sync with the central repositories
+          title: Sync with the central repositories
           body: |
-            Einträge der gewählten Sektoren und mit der Markierung dieser Instanz, erzeugt von sync-shared.yml (Ziff. 6.2a).
-            Versionen und Anzahl: `shared/abgleich.json`. Entfernte Einträge erfüllen keine Bedingung mehr.
+            Entries of the chosen sectors and with the marking of this instance, created by sync-shared.yml (spec §6.2a).
+            Versions and counts: `shared/sync.json`. Removed entries no longer meet any condition.
           delete-branch: true

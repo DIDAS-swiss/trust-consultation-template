@@ -1,46 +1,46 @@
-# Beiträge
+# Contributing
 
-## Wege
+## Paths
 
-1. **Issue** mit einem der Formulare: Frage, Anforderung, Use Case, Glossarbegriff,
-   Testplan, Fehler. Jedes Formular verlangt den Anwendungsfall.
-2. **Pull Request** für Änderungen an `docs/`, `vorlagen/` und `beitraege/`.
-3. Änderungen an `shared/` sind nicht zulässig; sie gehen an das zentrale Repository.
+1. **Issue** with one of the forms: question, requirement, use case, glossary term,
+   test plan, bug. Every form asks for the scenario.
+2. **Pull request** for changes to `docs/`, `templates/` and `contributions/`.
+3. Changes to `shared/` are not allowed; they go to the central repository.
 
-## Sprachen
+## Languages
 
-Die Website und die Vorlagen sind deutsch. Beiträge sind auf Deutsch, Französisch,
-Italienisch oder Englisch zulässig.
+The website and the templates are in English. Contributions in English, German,
+French or Italian are accepted.
 
-## Vertrauliche Informationen
+## Confidential information
 
-1. Issues und Pull Requests dürfen keine vertraulichen Geschäftsinformationen und
-   keine echten Personendaten enthalten.
-2. Vertrauliches gehört in den geschlossenen Austausch der Teilnehmenden.
-3. Inhalte, die verbindlich oder veröffentlicht werden sollen, werden ins Repository
-   überführt. Das Repository verweist nicht auf vertrauliche Inhalte.
+1. Issues and pull requests must not contain confidential business information or real
+   personal data.
+2. Confidential matters belong in the closed exchange among participants.
+3. Content that is to become binding or public is moved into the repository. The
+   repository does not refer to confidential content.
 
-## Schreibregeln
+## Writing rules
 
-Die Regeln gelten für alle Texte im Repository und auf der Website, auch für
-automatisch erzeugte Texte (Ziff. 9.4 der Vorgabe).
+The rules apply to all texts in the repository and on the website, including
+generated texts (spec §9.4).
 
-1. Texte folgen den Regeln technischer und rechtlicher Dokumentation: Begriffe
-   einheitlich nach Glossar, nummerierte Bestimmungen, Quellenangaben zu
-   Rechtsgrundlagen mit Fundstelle.
-2. Normsprache mit fester Bedeutung: «muss» bezeichnet eine Pflicht, «darf» eine
-   Erlaubnis, «kann» eine Möglichkeit.
-3. Deutsche Texte folgen der Schweizer Rechtschreibung: «ss» statt «ß».
-4. Ausgeschlossen sind rhetorische Gegenüberstellungen, Schlagwortsätze, wertende
-   Adjektive ohne Beleg, Füllformulierungen und einleitende Absicherungen.
-5. Jede Aussage nennt ihre Quelle oder ist als Einschätzung, Annahme oder offene
-   Frage gekennzeichnet.
-6. Personen werden nicht genannt; Organisationen nur, wenn sie zugestimmt haben.
+1. Texts follow the conventions of technical and legal documentation: terms used
+   consistently per the glossary, numbered provisions, references to legal bases with
+   the exact provision.
+2. Normative language with fixed meaning: "must" states an obligation, "may" a
+   permission, "can" a possibility.
+3. German texts follow Swiss spelling: "ss" instead of «ß».
+4. Excluded are rhetorical contrasts, slogans, evaluative adjectives without evidence,
+   filler phrases and hedging openers.
+5. Every statement names its source or is marked as assessment, assumption or open
+   question.
+6. Persons are not named; organisations only where they agreed.
 
-`scripts/checks.py` prüft den automatisch prüfbaren Teil (Liste in
-`scripts/schreibregeln.yml`).
+`scripts/checks.py` checks the automatically checkable part (list in
+`scripts/writing-rules.yml`).
 
-## Prüfungen
+## Checks
 
-Jeder Pull Request durchläuft `checks.yml`: Konfiguration, Formulare, Front Matter,
-Schreibschutz von `shared/` und der Stufe, Links, Schreibregeln.
+Every pull request runs `checks.yml`: configuration, issue forms, front matter,
+read-only `shared/` and stage, links, writing rules, and the acceptance harness.

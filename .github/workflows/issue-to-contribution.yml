@@ -1,0 +1,37 @@
+# Accepted use-case and glossary issues, and questions to forward as change
+# requests, become files under contributions/ (spec §5.4, §6.3a).
+name: issue-to-contribution
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  contribution:
+    if: >-
+      (github.event.label.name == 'accepted' && (contains(github.event.issue.labels.*.name, 'use-case') || contains(github.event.issue.labels.*.name, 'glossary')))
+      || (github.event.label.name == 'change-request' && contains(github.event.issue.labels.*.name, 'question'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - name: Issue as a file
+        env:
+          ISSUE: ${{ toJSON(github.event.issue) }}
+        run: |
+          printf '%s' "$ISSUE" > "$RUNNER_TEMP/issue.json"
+          python3 scripts/issue_to_contribution.py "$RUNNER_TEMP/issue.json"
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: contribution/issue-${{ github.event.issue.number }}
+          add-paths: contributions
+          commit-message: "Contribution from #${{ github.event.issue.number }}"
+          title: "Contribution from #${{ github.event.issue.number }}"
+          body: |
+            Created by issue-to-contribution.yml from #${{ github.event.issue.number }}.
+            For a change request, complete aspect, sectors, affected and outcome before merging.
+            After the merge, contribute.yml submits the contribution to the central repository.
+            Closes #${{ github.event.issue.number }}

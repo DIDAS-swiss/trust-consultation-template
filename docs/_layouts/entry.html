@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{%- assign e = site.data.gen_shared[page.kind] | where: "id", page.entry_id | first -%}
+<h1>{{ e.title }}</h1>
+<p class="notice">Copy from the central repository, as of {{ e.changed }}, version <code>{{ e.version }}</code>.
+  Changes are made in the central repository, not here (spec §6.5).</p>
+<dl class="meta">
+  {%- if e.stage -%}
+  <dt>Stage (central)</dt><dd><span class="stage">{{ e.stage }}</span> · <a href="{{ e.link }}">central entry</a></dd>
+  {%- endif -%}
+  {%- if e.instance_status != "" -%}
+  <dt>Status in this instance</dt><dd>{{ e.instance_status }}</dd>
+  {%- endif -%}
+  {%- if e.central_status -%}<dt>Status (central)</dt><dd>{{ e.central_status }}</dd>{%- endif -%}
+  {%- if e.sectors.size > 0 -%}<dt>Sectors</dt><dd>{{ e.sectors | join: ", " }}</dd>{%- endif -%}
+  {%- if e.verifier and e.verifier != "" -%}<dt>Verifier</dt><dd>{{ e.verifier }}{% if e.verifier_question != "" %} ({{ e.verifier_question }}){% endif %}</dd>{%- endif -%}
+  {%- if e.supply -%}<dt>Supply</dt><dd>{{ e.supply }}</dd>{%- endif -%}
+  {%- if e.credentials.size > 0 -%}<dt>Credentials</dt><dd>{% for c in e.credentials %}<a href="{{ '/entries/credentials/' | append: c | append: '.html' | relative_url }}">{{ c }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>{%- endif -%}
+  {%- if e.flows.size > 0 -%}<dt>Flows</dt><dd>{{ e.flows | join: ", " }}</dd>{%- endif -%}
+  {%- if e.use_cases.size > 0 -%}<dt>Use cases</dt><dd>{% for u in e.use_cases %}<a href="{{ '/entries/use-cases/' | append: u | append: '.html' | relative_url }}">{{ u }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>{%- endif -%}
+  {%- if e.trust_flows.size > 0 -%}<dt>Trust flows (references)</dt><dd>{{ e.trust_flows | join: ", " }}</dd>{%- endif -%}
+  <dt>Source</dt><dd><code>{{ e.source }}</code></dd>
+</dl>
+{{ content }}
+<p>
+  <a class="button" href="{{ e.link }}">Central entry</a>
+  {%- if e.change_form != "" %} <a class="button" href="{{ e.change_form }}">Request a change or a higher stage</a>{% endif %}
+</p>

@@ -1,0 +1,50 @@
+code,level,title,section
+A,section,"Agriculture, forestry and fishing",A
+B,section,Mining and quarrying,B
+C,section,Manufacturing,C
+D,section,"Electricity, gas, steam and air conditioning supply",D
+E,section,"Water supply; sewerage, waste management and remediation activities",E
+F,section,Construction,F
+G,section,Wholesale and retail trade,G
+H,section,Transportation and storage,H
+I,section,Accommodation and food service activities,I
+J,section,"Publishing, broadcasting, and content production and distribution activities",J
+K,section,"Telecommunications, computer programming, consultancy, computing infrastructure, and other information service activities",K
+L,section,Financial and insurance activities,L
+M,section,Real estate activities,M
+N,section,"Professional, scientific and technical activities",N
+O,section,Administrative and support service activities,O
+P,section,Public administration and defence; compulsory social security,P
+Q,section,Education,Q
+R,section,Human health and social work activities,R
+S,section,"Arts, sports and recreation",S
+T,section,Other service activities,T
+U,section,Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use,U
+V,section,Activities of extraterritorial organizations and bodies,V
+01,division,"Crop and animal production, hunting and related service activities",A
+08,division,Other mining and quarrying,B
+10,division,Manufacture of food products,C
+21,division,Manufacture of basic pharmaceutical products and pharmaceutical preparations,C
+30,division,Manufacture of other transport equipment,C
+36,division,"Water collection, treatment and supply",E
+37,division,Sewerage,E
+38,division,"Waste collection, recovery and disposal activities",E
+39,division,Remediation activities and other waste management service activities,E
+46,division,Wholesale trade,G
+47,division,Retail trade,G
+49,division,Land transport and transport via pipelines,H
+56,division,Food and beverage service activities,I
+61,division,Telecommunication,K
+62,division,"Computer programming, consultancy and related activities",K
+64,division,"Financial service activities, except insurance and pension funding",L
+65,division,"Insurance, reinsurance and pension funding, except compulsory social security",L
+66,division,Activities auxiliary to financial services and insurance activities,L
+68,division,Real estate activities,M
+78,division,Employment activities,O
+84,division,Public administration and defence; compulsory social security,P
+85,division,Education,Q
+86,division,Human health activities,R
+87,division,Residential care activities,R
+94,division,Activities of membership organisations,T
+98,division,Undifferentiated goods- and service-producing activities of private households for own use,U
+99,division,Activities of extraterritorial organisations and bodies,V

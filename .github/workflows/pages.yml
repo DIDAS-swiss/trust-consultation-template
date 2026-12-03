@@ -1,15 +1,18 @@
-# Website erzeugen und veröffentlichen (Kapitel 4, Ziff. 4.1). Vorher werden die
-# Formulare aus config/instanz.yml erzeugt; weichen sie ab, werden sie auf main
-# nachgeführt (Ziff. 1.3: Angaben nur in der Konfiguration).
+# Build and publish the website (spec §4, §4.1). The issue forms are regenerated
+# from config/instance.yml first; if they differ, they are updated on main
+# (spec §1.3: host-organisation settings live only in the configuration).
 name: pages
 on:
   push:
     branches: [main]
+  issues:
+    types: [closed, labeled, unlabeled]
   workflow_dispatch:
 permissions:
   contents: write
   pages: write
   id-token: write
+  issues: read
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -21,18 +24,23 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pyyaml
-      - name: Formulare aus der Konfiguration
+      - name: Issue forms from the configuration
+        if: github.event_name != 'issues'
         run: |
-          python3 scripts/instanz.py forms
+          python3 scripts/instance.py forms
           if ! git diff --quiet -- .github/ISSUE_TEMPLATE; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add .github/ISSUE_TEMPLATE
-            git commit -m "Formulare aus config/instanz.yml nachgeführt"
+            git commit -m "Issue forms updated from config/instance.yml"
             git push
           fi
-      - name: Daten der Website
-        run: python3 scripts/instanz.py build
+      - name: Answered questions for all (page "Questions")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --paginate "repos/${{ github.repository }}/issues?state=closed&labels=question,for-all&per_page=100" > "$RUNNER_TEMP/questions.json" || echo "[]" > "$RUNNER_TEMP/questions.json"
+      - name: Website data
+        run: python3 scripts/instance.py build "$RUNNER_TEMP/questions.json"
       - uses: actions/configure-pages@v5
       - uses: actions/jekyll-build-pages@v1
         with:

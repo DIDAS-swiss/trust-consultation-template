@@ -1,38 +1,38 @@
 <!DOCTYPE html>
-{%- assign i = site.data.gen_instanz -%}
-<html lang="{{ i.sprachen | first | default: 'de' }}">
+{%- assign i = site.data.gen_instance -%}
+<html lang="{{ i.languages | first | default: 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ i.instanz.titel }}</title>
-  <meta name="description" content="{{ page.description | default: i.instanz.beschreibung }}">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ i.instance.title }}</title>
+  <meta name="description" content="{{ page.description | default: i.instance.description }}">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-  <style>:root { --primaer: {{ i.traegerorganisation.farben.primaer }}; --sekundaer: {{ i.traegerorganisation.farben.sekundaer }}; }</style>
+  <style>:root { --primary: {{ i.host_organisation.colours.primary }}; --secondary: {{ i.host_organisation.colours.secondary }}; }</style>
 </head>
 <body>
   <header class="masthead">
     <div class="bar">
-      {%- assign logo_ext = i.traegerorganisation.logo | split: "." | last -%}
-      <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.' | append: logo_ext | relative_url }}" alt="{{ i.traegerorganisation.name }}"></a>
+      {%- assign logo_ext = i.host_organisation.logo | split: "." | last -%}
+      <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.' | append: logo_ext | relative_url }}" alt="{{ i.host_organisation.name }}"></a>
       <div class="id">
-        <p class="org">{{ i.traegerorganisation.name }}</p>
-        <p class="titel">{{ i.instanz.titel }}</p>
+        <p class="org">{{ i.host_organisation.name }}</p>
+        <p class="title">{{ i.instance.title }}</p>
       </div>
-      <a class="repo" href="https://github.com/{{ i.instanz.repository }}">Repository</a>
+      <a class="repo" href="https://github.com/{{ i.instance.repository }}">Repository</a>
     </div>
-    <nav class="nav" aria-label="Bereiche">
+    <nav class="nav" aria-label="Sections">
       {%- include nav.html -%}
     </nav>
   </header>
-  <main class="inhalt">
-    {%- if page.url == '/' -%}{%- include aktionen.html -%}{%- endif -%}
+  <main class="content">
+    {%- if page.url == '/' -%}{%- include actions.html -%}{%- endif -%}
     {{ content }}
   </main>
-  <footer class="fuss">
-    <p>{{ i.traegerorganisation.name }} · Kontakt: <a href="mailto:{{ i.kontakt.email }}">{{ i.kontakt.email }}</a> ·
-      Inhalte <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, Code MIT ·
-      Vorlage: <a href="https://github.com/{{ i.vorlage.repository }}">{{ i.vorlage.repository }}</a></p>
-    <p>Tragen Sie in Issues keine vertraulichen Geschäftsinformationen und keine echten Personendaten ein.</p>
+  <footer class="foot">
+    <p>{{ i.host_organisation.name }} · Contact: <a href="mailto:{{ i.contact.email }}">{{ i.contact.email }}</a> ·
+      Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT ·
+      Template: <a href="https://github.com/{{ i.template.repository }}">{{ i.template.repository }}</a></p>
+    <p>Do not enter confidential business information or real personal data in issues.</p>
   </footer>
 </body>
 </html>

@@ -1,6 +1,0 @@
-{%- comment -%} Schaltflächen nach Ziff. 4.8; Ziel aus config/instanz.yml (aktionen) {%- endcomment -%}
-<section class="aktionen" aria-label="Beitragen">
-  {%- for a in site.data.gen_instanz.aktionen_liste -%}
-  <a class="knopf" href="{{ a.url }}" data-aktion="{{ a.id }}" data-ziel="{{ a.ziel }}">{{ a.label }}{% if a.ziel == "zentral" %} <span class="ziel">zentral</span>{% endif %}</a>
-  {%- endfor -%}
-</section>

@@ -1,0 +1,33 @@
+# The automatically checkable part of the writing rules (spec §9, CONTRIBUTING.md).
+# checks.py rejects these characters and phrases, also in generated files
+# (spec §9.4). Case is ignored. A character quoted in guillemets, e.g. «ß», is allowed.
+characters:
+  - "ß"            # German texts use Swiss spelling: "ss"
+phrases:
+  # rhetorical contrasts
+  - "not only"
+  - "but also"
+  # filler and hedging openers
+  - "it is important to note"
+  - "it should be noted"
+  - "needless to say"
+  - "in today's"
+  - "at the end of the day"
+  # unsupported evaluative adjectives and buzzwords
+  - "seamless"
+  - "cutting-edge"
+  - "holistic"
+  - "game-changer"
+  - "groundbreaking"
+  - "world-class"
+  - "innovative"
+  - "nicht nur"
+  - "sondern auch"
+# Checked paths (globs relative to the root). shared/ holds central content and
+# is checked in the central repositories.
+paths:
+  - "*.md"
+  - "docs/**/*.md"
+  - "templates/*.md"
+  - "contributions/**/*.md"
+  - ".github/ISSUE_TEMPLATE/*.yml"

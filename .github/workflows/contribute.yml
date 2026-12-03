@@ -1,10 +1,10 @@
-# Abgleich dezentral zu zentral (Ziff. 6.3, 6a.3): Pull Requests und Evidenz-Anträge
-# in den zentralen Repositories. Ohne GitHub App wird nur geplant.
+# Sync from the instance to the central repositories (spec §6.3, §6.3a, §6a.3):
+# pull requests, evidence requests and change requests. Without the GitHub App it only plans.
 name: contribute
 on:
   push:
     branches: [main]
-    paths: ["beitraege/**"]
+    paths: ["contributions/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,11 +25,11 @@ jobs:
           app-id: ${{ secrets.SYNC_APP_ID }}
           private-key: ${{ secrets.SYNC_APP_KEY }}
           owner: DIDAS-swiss
-      - name: Trust-Flow-Repository für die Sektor-Verzeichnisse
+      - name: Trust flow repository for the sector directories
         run: |
-          tf=$(python3 -c "import yaml;print(yaml.safe_load(open('config/instanz.yml'))['zentral']['trustflow']['repository'])")
-          git clone --depth 1 "https://github.com/$tf" .zentral/trustflow
-      - name: Beiträge einreichen
+          tf=$(python3 -c "import yaml;print(yaml.safe_load(open('config/instance.yml'))['central']['trust_flows']['repository'])")
+          git clone --depth 1 "https://github.com/$tf" .central/trust-flows
+      - name: Submit contributions
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
         run: python3 scripts/contribute.py

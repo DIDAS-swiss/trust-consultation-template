@@ -1,0 +1,6 @@
+{%- comment -%} Buttons per spec §4.8; targets from config/instance.yml (actions) {%- endcomment -%}
+<section class="actions" aria-label="Contribute">
+  {%- for a in site.data.gen_instance.action_list -%}
+  <a class="button" href="{{ a.url }}" data-action="{{ a.id }}" data-target="{{ a.target }}">{{ a.label }}{% if a.target == "central" %} <span class="target">central</span>{% endif %}</a>
+  {%- endfor -%}
+</section>

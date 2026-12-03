@@ -1,9 +1,9 @@
-## Änderung
+## Change
 
-<!-- Was ändert sich, mit Quelle. -->
+<!-- What changes, with source. -->
 
-## Prüfung
+## Check
 
-- [ ] Keine vertraulichen Geschäftsinformationen und keine echten Personendaten
-- [ ] Keine Änderung unter `shared/`
-- [ ] `python3 scripts/checks.py` ohne Fehler
+- [ ] No confidential business information and no real personal data
+- [ ] No change under `shared/`
+- [ ] `python3 scripts/checks.py` without errors

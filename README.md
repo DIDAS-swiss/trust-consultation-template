@@ -1,80 +1,83 @@
-# Arbeitsraum Vertrauensinfrastruktur: Vorlage
+# Trust consultation template
 
-Klonbare Vorlage für einen offenen Arbeitsraum zu einer Konsultation oder einem
-Vorhaben zur Vertrauensinfrastruktur. Trägerorganisationen können Bundesämter,
-kantonale und kommunale Verwaltungen, die Digitale Verwaltung Schweiz (DVS) oder
-private Unternehmen sein. DIDAS pflegt die Vorlage.
+**Website: <https://didas-swiss.github.io/trust-consultation-template/>**
 
-## Instanz einrichten
+Template for an open workspace for a consultation or a project on the trust
+infrastructure (swiyu). Host organisations can be federal offices, cantonal and
+municipal administrations, Digital Public Services Switzerland (DVS) or private
+companies. DIDAS maintains the template.
 
-1. «Use this template» wählen und das Repository in der eigenen Organisation anlegen.
-2. `config/instanz.yml` anpassen: Trägerorganisation, Kennung, Kontakt, Sektoren,
-   Anwendungsfälle, Ziel der Aktionen. `ist_vorlage` auf `false` setzen.
-3. Logo unter `assets/` ablegen und den Pfad in `config/instanz.yml` eintragen.
-4. Unter *Settings → Pages* die Quelle «GitHub Actions» wählen.
-5. GitHub App für den Abgleich einrichten (siehe unten) und die Secrets
-   `SYNC_APP_ID` und `SYNC_APP_KEY` setzen.
+## Set up an instance
 
-Code, Layout und Workflows bleiben unverändert (Ziff. 1.3 der Vorgabe). Der
-Workflow `pages.yml` erzeugt Formulare und Website aus der Konfiguration.
+1. Choose "Use this template" and create the repository in your own organisation.
+2. Edit `config/instance.yml`: host organisation, id, contact, sectors, scenarios,
+   targets of the actions. Set `is_template` to `false`.
+3. Put the logo under `assets/` and enter its path in `config/instance.yml`.
+4. Under *Settings → Pages*, choose the source "GitHub Actions".
+5. Set up the GitHub App for the sync (see below) and the secrets `SYNC_APP_ID` and
+   `SYNC_APP_KEY`.
+6. Add the website address to this README and to the repository description.
 
-## Inhalt
+Code, layout and workflows stay unchanged (spec §1.3). The workflow `pages.yml`
+generates the issue forms and the website from the configuration.
 
-| Pfad | Inhalt |
+## Content
+
+| Path | Content |
 |---|---|
-| `config/instanz.yml` | alle Angaben der Trägerorganisation |
-| `docs/` | Quelle der Website (GitHub Pages) |
-| `vorlagen/` | Dokumentvorlagen in Markdown |
-| `shared/` | Kopien aus den zentralen Repositories, schreibgeschützt |
-| `beitraege/` | Beiträge an die zentralen Repositories |
-| `.github/ISSUE_TEMPLATE/` | Formulare, erzeugt aus der Konfiguration |
-| `.github/workflows/` | Website, Abgleich, Beiträge, Prüfungen, Übernahme der Vorlage |
-| `scripts/` | Werkzeuge der Workflows |
-| `harness/` | Abnahmeprüfung der Vorlage |
+| `config/instance.yml` | all settings of the host organisation |
+| `docs/` | source of the website (GitHub Pages) |
+| `templates/` | document templates in Markdown |
+| `shared/` | copies from the central repositories, read-only |
+| `contributions/` | contributions to the central repositories |
+| `.github/ISSUE_TEMPLATE/` | issue forms, generated from the configuration |
+| `.github/workflows/` | website, sync, contributions, checks, template updates |
+| `scripts/` | tools of the workflows |
+| `harness/` | acceptance tests of the template |
 
-## Zentrale Repositories
+## Central repositories
 
-| Repository | Funktion in der Instanz |
+| Repository | Function in the instance |
 |---|---|
-| [use-case-repository](https://github.com/DIDAS-swiss/use-case-repository) | Use Cases und Credentials der gewählten Sektoren; Formulare «Use-case candidate», «Credential need / supply signal», «Change to an entry» |
-| [Trust-Flow-Diagram-Repository](https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository) | Trust Flows der gewählten Sektoren |
-| [didas-glossary](https://github.com/DIDAS-swiss/didas-glossary) | Begriffe der übernommenen Use Cases |
+| [use-case-repository](https://github.com/DIDAS-swiss/use-case-repository) | use cases and credentials of the chosen sectors or with the instance's marking; forms "Use-case candidate", "Credential need / supply signal", "Change to an entry" |
+| [Trust-Flow-Diagram-Repository](https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository) | trust flows of the chosen sectors |
+| [didas-glossary](https://github.com/DIDAS-swiss/didas-glossary) | terms of the copied use cases |
+| [swiyu-change-requests](https://github.com/DIDAS-swiss/swiyu-change-requests) | questions that reveal an obstacle to using swiyu, as change requests |
 
 ## Workflows
 
-| Workflow | Auslöser | Wirkung |
+| Workflow | Trigger | Effect |
 |---|---|---|
-| `pages.yml` | Push auf `main`, manuell | Formulare aus der Konfiguration erzeugen, Website bauen und veröffentlichen |
-| `sync-shared.yml` | wöchentlich, manuell | zentrale Einträge nach `shared/` übernehmen, Pull Request |
-| `contribute.yml` | Push auf `main` unter `beitraege/`, manuell | Pull Requests und Evidenz-Anträge in den zentralen Repositories |
-| `issue-to-beitrag.yml` | Label `angenommen` | Use-Case- und Glossar-Issues nach `beitraege/`, Pull Request |
-| `checks.yml` | Pull Request, Push | Prüfungen nach `scripts/checks.py` |
-| `template-sync.yml` | monatlich, manuell | Änderungen der Vorlage übernehmen, Pull Request |
+| `pages.yml` | push to `main`, closed or labelled issues, manual | generate issue forms from the configuration, build and publish the website |
+| `sync-shared.yml` | weekly, manual | copy central entries to `shared/`, pull request |
+| `contribute.yml` | push to `main` under `contributions/`, manual | pull requests, evidence requests and change requests in the central repositories |
+| `issue-to-contribution.yml` | label `accepted` (use case, term) or `change-request` (question) | issue to `contributions/`, pull request |
+| `checks.yml` | pull request, push | checks per `scripts/checks.py`, acceptance harness |
+| `template-sync.yml` | monthly, manual | take over changes of the template, pull request |
 
 ## GitHub App
 
-Der Abgleich verwendet eine GitHub App mit minimalen Berechtigungen (Ziff. 6.6):
+The sync uses a GitHub App with minimal permissions (spec §6.6):
 
-| Repository | Berechtigung |
+| Repository | Permission |
 |---|---|
-| zentrale Repositories | Contents: read; für `contribute.yml` zusätzlich Contents: write und Pull requests: write; im Use-Case-Repository Issues: write |
-| diese Instanz | Contents: write, Pull requests: write |
+| central repositories | Contents: read; for `contribute.yml` also Contents: write and Pull requests: write; Issues: write in the use-case repository and in swiyu-change-requests |
+| this instance | Contents: write, Pull requests: write |
 
-## Planstufen
+## Plans
 
-- GitHub Pages für ein privates Repository setzt eine kostenpflichtige Planstufe voraus.
-- Alle übrigen Funktionen laufen auf github.com mit dem Free-Plan und auf GitHub
-  Enterprise Server.
+- GitHub Pages for a private repository requires a paid plan.
+- All other functions run on github.com with the Free plan and on GitHub Enterprise Server.
 
-## Prüfung lokal
+## Local checks
 
 ```bash
 pip install pyyaml
-python3 scripts/instanz.py forms
+python3 scripts/instance.py forms
 python3 scripts/checks.py
 python3 -m unittest discover -s harness -v
 ```
 
-Teilnahmebedingungen: [vorlagen/teilnahmebedingungen.md](vorlagen/teilnahmebedingungen.md).
-Rollen und Entscheidungswege: [GOVERNANCE.md](GOVERNANCE.md). Beitragsregeln:
+Participation terms: [templates/participation-terms.md](templates/participation-terms.md).
+Roles and decision paths: [GOVERNANCE.md](GOVERNANCE.md). Contribution rules:
 [CONTRIBUTING.md](CONTRIBUTING.md).

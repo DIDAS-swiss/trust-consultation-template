@@ -1,9 +1,9 @@
-Die Inhalte dieses Repositorys (Texte in docs/, vorlagen/, beitraege/ und den
-Markdown-Dateien im Wurzelverzeichnis) stehen unter der Lizenz Creative Commons
-Namensnennung 4.0 International (CC BY 4.0):
-https://creativecommons.org/licenses/by/4.0/legalcode.de
+The content of this repository (texts in docs/, templates/, contributions/ and the
+Markdown files in the root directory) is licensed under Creative Commons Attribution
+4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode
 
-Konfiguration, Workflows, Formulare und Skripte stehen unter der MIT-Lizenz (LICENSE).
+Configuration, workflows, issue forms and scripts are licensed under the MIT License
+(LICENSE).
 
-Die Kopien unter shared/ stammen aus den zentralen Repositories von DIDAS und
-stehen unter deren Lizenzen.
+The copies under shared/ come from the central repositories of DIDAS and are licensed
+under their licences.
