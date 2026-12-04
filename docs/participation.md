@@ -10,10 +10,14 @@ title: Participation
    An issue is not used for this, because it would disclose name and organisation.
 3. The host organisation keeps the register of acceptances outside the repository.
 4. Access to a private instance is granted only after acceptance.
+5. No test starts without a test plan confirmed by the participant and DIDAS
+   ([test plan](test-plan.html)).
+6. Participation is voluntary; participants can withdraw at any time in text form.
 
 ## Rules
 
-- **Competition law:** participants do not exchange prices, conditions, customer data
+- **Competition law:** the code of conduct for the safe space applies (Annex C of the
+  participation terms); participants do not exchange prices, conditions, customer data
   or business strategies. Shared content is limited to the specification, use cases,
   terms and anonymised evidence.
 - **Data protection:** issues, pull requests and the website contain no real personal
