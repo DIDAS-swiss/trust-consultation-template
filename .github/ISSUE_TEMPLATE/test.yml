@@ -20,17 +20,22 @@ body:
 - type: textarea
   id: goal
   attributes:
-    label: Goal of the test
-    description: What the test is to show, as a verifiable statement.
+    label: Subject and test question
+    description: Scenario, channel, procedure and the assumption the test is to confirm (test plan, Table 1 no. 1).
   validations:
     required: true
 - type: textarea
   id: procedure
   attributes:
-    label: Procedure
-    description: 'Per templates/test-plan.md: steps, roles, expected result.'
+    label: Stages and parties
+    description: Stages with milestones, parties with roles and dependencies (test plan, Table 1 no. 2 and 4).
   validations:
     required: true
+- type: textarea
+  id: metrics
+  attributes:
+    label: Metrics
+    description: Chosen metrics with baseline and target (test plan, section Metrics).
 - type: input
   id: period
   attributes:

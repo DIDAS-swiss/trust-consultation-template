@@ -74,8 +74,11 @@ FORMS = [
         _ta("references", "Sources", "Standard, legal basis or publication, with the exact provision.", required=True),
     ]),
     ("test.yml", "Test plan", "Registration of a test in the sandbox", "[Test] ", "test", [
-        _ta("goal", "Goal of the test", "What the test is to show, as a verifiable statement.", required=True),
-        _ta("procedure", "Procedure", "Per templates/test-plan.md: steps, roles, expected result.", required=True),
+        _ta("goal", "Subject and test question",
+            "Scenario, channel, procedure and the assumption the test is to confirm (test plan, Table 1 no. 1).", required=True),
+        _ta("procedure", "Stages and parties",
+            "Stages with milestones, parties with roles and dependencies (test plan, Table 1 no. 2 and 4).", required=True),
+        _ta("metrics", "Metrics", "Chosen metrics with baseline and target (test plan, section Metrics)."),
         _in("period", "Period", "Planned start and end.", required=True),
         _dd("personal_data", "Personal data", [
             "No personal data",
