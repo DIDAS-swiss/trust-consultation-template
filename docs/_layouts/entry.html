@@ -7,7 +7,7 @@ layout: default
   Changes are made there, not here (spec §6.5).</p>
 <dl class="meta">
   {%- if e.stage -%}
-  <dt>Stage {% include didas.html %}</dt><dd><span class="stage">{{ e.stage }}</span> · <a href="{{ e.link }}" title="Entry in the central DIDAS repository">{% include didas.html %}</a></dd>
+  <dt>Stage {% include didas.html %}</dt><dd><span class="stage">{{ e.stage }}</span>&nbsp;·&nbsp;<a href="{{ e.link }}" title="Entry in the central DIDAS repository">{% include didas.html %}</a></dd>
   {%- endif -%}
   {%- if e.instance_status != "" -%}
   <dt>Status in this instance</dt><dd>{{ e.instance_status }}</dd>

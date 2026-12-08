@@ -30,7 +30,7 @@ changes only in the central repository; the status of this instance is shown nex
 {%- assign tfs = site.data.gen_shared["trust-flows"] | where_exp: "t", "t.use_cases contains e.id" -%}
 <tr>
 <td><a href="{{ e.page | relative_url }}">{{ e.title }}</a><br><code>{{ e.id }}</code></td>
-<td><span class="stage">{{ e.stage }}</span> · <a href="{{ e.link }}" title="Entry in the central DIDAS repository">{% include didas.html %}</a></td>
+<td><span class="stage">{{ e.stage }}</span>&nbsp;·&nbsp;<a href="{{ e.link }}" title="Entry in the central DIDAS repository">{% include didas.html %}</a></td>
 <td>{{ e.instance_status }}</td>
 <td>{{ e.verifier }}{% if e.verifier_question != "" %} ({{ e.verifier_question }}){% endif %}</td>
 <td>{% for t in tfs %}<a href="{{ t.page | relative_url }}">{{ t.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</td>
@@ -50,7 +50,7 @@ changes only in the central repository; the status of this instance is shown nex
 <thead><tr><th>Credential</th><th>Supply</th><th>Stage {% include didas.html %}</th></tr></thead>
 <tbody>
 {%- for e in cs -%}
-<tr><td><a href="{{ e.page | relative_url }}">{{ e.title }}</a></td><td>{{ e.supply }}</td><td><span class="stage">{{ e.stage }}</span> · <a href="{{ e.link }}" title="Entry in the central DIDAS repository">{% include didas.html %}</a></td></tr>
+<tr><td><a href="{{ e.page | relative_url }}">{{ e.title }}</a></td><td>{{ e.supply }}</td><td><span class="stage">{{ e.stage }}</span>&nbsp;·&nbsp;<a href="{{ e.link }}" title="Entry in the central DIDAS repository">{% include didas.html %}</a></td></tr>
 {%- endfor -%}
 </tbody>
 </table>
