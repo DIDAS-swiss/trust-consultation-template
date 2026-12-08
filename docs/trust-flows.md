@@ -16,10 +16,10 @@ or as a file under `contributions/trust-flows/`.
 {% assign tfs = site.data.gen_shared["trust-flows"] %}
 {% if tfs and tfs.size > 0 %}
 <table>
-<thead><tr><th>Trust flow</th><th>Status (central)</th><th>Flows</th><th>Use cases</th></tr></thead>
+<thead><tr><th>Trust flow</th><th>Status {% include didas.html %}</th><th>Flows</th><th>Use cases</th></tr></thead>
 <tbody>
 {%- for t in tfs -%}
-<tr><td><a href="{{ t.page | relative_url }}">{{ t.title }}</a> · <a href="{{ t.link }}">central</a></td><td>{{ t.central_status }}</td><td>{{ t.flows | size }}</td>
+<tr><td><a href="{{ t.page | relative_url }}">{{ t.title }}</a> · <a href="{{ t.link }}" title="Entry in the central DIDAS repository">{% include didas.html %}</a></td><td>{{ t.central_status }}</td><td>{{ t.flows | size }}</td>
 <td>{% for u in t.use_cases %}<a href="{{ '/entries/use-cases/' | append: u | append: '.html' | relative_url }}">{{ u }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</td></tr>
 {%- endfor -%}
 </tbody>

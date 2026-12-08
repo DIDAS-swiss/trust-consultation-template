@@ -109,9 +109,28 @@ FIXED_ACTIONS = [
 ]
 
 
-def form(file, name, description, prefix, label, fields, scenarios):
+OTHER_SCENARIO = "Other"
+OTHER_SECTOR = "Other (name it in the summary)"
+
+
+def sector_options(table):
+    """Dropdown options from shared/sectors.csv: each section followed by its divisions,
+    as '<code> · <title>'."""
+    rows = sorted(table.values(), key=lambda r: (r.get("section") or r["code"], r.get("level") != "section", r["code"]))
+    return [f"{r['code']} · {r['title']}" for r in rows]
+
+
+def form(file, name, description, prefix, label, fields, scenarios, sectors=None):
+    """sectors: rows of shared/sectors.csv ({code: row}); with them the field
+    "sectors" becomes a dropdown with several choices."""
+    options = list(scenarios) + ([] if OTHER_SCENARIO in scenarios else [OTHER_SCENARIO])
     body = [{"type": "markdown", "attributes": {"value": NOTICE}},
-            _dd("scenario", "Scenario", scenarios,
+            _dd("scenario", "Scenario", options,
                 "The scenario of the project the contribution refers to.", required=True)]
-    body += fields
+    for f in fields:
+        if f.get("id") == "sectors" and sectors:
+            f = _dd("sectors", "Sectors", sector_options(sectors) + [OTHER_SECTOR],
+                    "ISIC Rev. 5 / NOGA 2025 sections and divisions of the use-case repository. Several choices possible.")
+            f["attributes"]["multiple"] = True
+        body.append(f)
     return {"name": name, "description": description, "title": prefix, "labels": [label], "body": body}

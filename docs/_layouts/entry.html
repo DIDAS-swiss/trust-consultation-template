@@ -3,16 +3,16 @@ layout: default
 ---
 {%- assign e = site.data.gen_shared[page.kind] | where: "id", page.entry_id | first -%}
 <h1>{{ e.title }}</h1>
-<p class="notice">Copy from the central repository, as of {{ e.changed }}, version <code>{{ e.version }}</code>.
-  Changes are made in the central repository, not here (spec §6.5).</p>
+<p class="notice">{% include didas.html %} Copy from the DIDAS repository, as of {{ e.changed }}, version <code>{{ e.version }}</code>.
+  Changes are made there, not here (spec §6.5).</p>
 <dl class="meta">
   {%- if e.stage -%}
-  <dt>Stage (central)</dt><dd><span class="stage">{{ e.stage }}</span> · <a href="{{ e.link }}">central entry</a></dd>
+  <dt>Stage {% include didas.html %}</dt><dd><span class="stage">{{ e.stage }}</span> · <a href="{{ e.link }}" title="Entry in the central DIDAS repository">{% include didas.html %}</a></dd>
   {%- endif -%}
   {%- if e.instance_status != "" -%}
   <dt>Status in this instance</dt><dd>{{ e.instance_status }}</dd>
   {%- endif -%}
-  {%- if e.central_status -%}<dt>Status (central)</dt><dd>{{ e.central_status }}</dd>{%- endif -%}
+  {%- if e.central_status -%}<dt>Status {% include didas.html %}</dt><dd>{{ e.central_status }}</dd>{%- endif -%}
   {%- if e.sectors.size > 0 -%}<dt>Sectors</dt><dd>{{ e.sectors | join: ", " }}</dd>{%- endif -%}
   {%- if e.verifier and e.verifier != "" -%}<dt>Verifier</dt><dd>{{ e.verifier }}{% if e.verifier_question != "" %} ({{ e.verifier_question }}){% endif %}</dd>{%- endif -%}
   {%- if e.supply -%}<dt>Supply</dt><dd>{{ e.supply }}</dd>{%- endif -%}
@@ -24,6 +24,6 @@ layout: default
 </dl>
 {{ content }}
 <p>
-  <a class="button" href="{{ e.link }}">Central entry</a>
+  <a class="button" href="{{ e.link }}">{% include didas.html %} Entry</a>
   {%- if e.change_form != "" %} <a class="button" href="{{ e.change_form }}">Request a change or a higher stage</a>{% endif %}
 </p>

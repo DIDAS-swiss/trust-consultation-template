@@ -9,6 +9,7 @@ docs/_layouts/*
 docs/_includes/*
 docs/_config.yml
 docs/assets/site.css
+docs/assets/didas-icon.svg
 CONTRIBUTING.md
 LICENSE
 LICENSE-CONTENT

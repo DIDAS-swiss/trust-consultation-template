@@ -14,6 +14,7 @@ body:
     label: Scenario
     options:
     - General
+    - Other
     description: The scenario of the project the contribution refers to.
   validations:
     required: true
@@ -62,11 +63,63 @@ body:
   attributes:
     label: Credentials
     description: Which credentials provide the facts, as far as known.
-- type: input
+- type: dropdown
   id: sectors
   attributes:
     label: Sectors
-    description: Two-digit ISIC/NOGA divisions, comma-separated, e.g. 47.
+    options:
+    - A · Agriculture, forestry and fishing
+    - 01 · Crop and animal production, hunting and related service activities
+    - B · Mining and quarrying
+    - 08 · Other mining and quarrying
+    - C · Manufacturing
+    - 10 · Manufacture of food products
+    - 21 · Manufacture of basic pharmaceutical products and pharmaceutical preparations
+    - 30 · Manufacture of other transport equipment
+    - D · Electricity, gas, steam and air conditioning supply
+    - E · Water supply; sewerage, waste management and remediation activities
+    - 36 · Water collection, treatment and supply
+    - 37 · Sewerage
+    - 38 · Waste collection, recovery and disposal activities
+    - 39 · Remediation activities and other waste management service activities
+    - F · Construction
+    - G · Wholesale and retail trade
+    - 46 · Wholesale trade
+    - 47 · Retail trade
+    - H · Transportation and storage
+    - 49 · Land transport and transport via pipelines
+    - I · Accommodation and food service activities
+    - 56 · Food and beverage service activities
+    - J · Publishing, broadcasting, and content production and distribution activities
+    - K · Telecommunications, computer programming, consultancy, computing infrastructure, and other information service activities
+    - 61 · Telecommunication
+    - 62 · Computer programming, consultancy and related activities
+    - L · Financial and insurance activities
+    - 64 · Financial service activities, except insurance and pension funding
+    - 65 · Insurance, reinsurance and pension funding, except compulsory social security
+    - 66 · Activities auxiliary to financial services and insurance activities
+    - M · Real estate activities
+    - 68 · Real estate activities
+    - N · Professional, scientific and technical activities
+    - O · Administrative and support service activities
+    - 78 · Employment activities
+    - P · Public administration and defence; compulsory social security
+    - 84 · Public administration and defence; compulsory social security
+    - Q · Education
+    - 85 · Education
+    - R · Human health and social work activities
+    - 86 · Human health activities
+    - 87 · Residential care activities
+    - S · Arts, sports and recreation
+    - T · Other service activities
+    - 94 · Activities of membership organisations
+    - U · Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use
+    - 98 · Undifferentiated goods- and service-producing activities of private households for own use
+    - V · Activities of extraterritorial organizations and bodies
+    - 99 · Activities of extraterritorial organisations and bodies
+    - Other (name it in the summary)
+    description: ISIC Rev. 5 / NOGA 2025 sections and divisions of the use-case repository. Several choices possible.
+    multiple: true
 - type: textarea
   id: references
   attributes:

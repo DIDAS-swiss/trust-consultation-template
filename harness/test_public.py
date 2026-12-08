@@ -23,7 +23,7 @@ class Public(unittest.TestCase):
 
     def test_US31_what_is_binding_is_recognisable(self):
         layout = (self.s.instance / "docs" / "_layouts" / "entry.html").read_text(encoding="utf-8")
-        self.assertIn("Copy from the central repository", layout)
+        self.assertIn("{% include didas.html %} Copy from the DIDAS repository", layout)
         for p in (self.s.instance / "docs").rglob("*.md"):
             self.assertNotIn("/wiki", p.read_text(encoding="utf-8"), p.name)    # the wiki does not appear on the website
         e = self.s.data("shared")["use-cases"][0]

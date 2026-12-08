@@ -65,7 +65,7 @@ class Participants(unittest.TestCase):
         body = t.issue_text(f, {"scenario": "Shop", "title": "Check entitlement at entry",
                                 "summary": "An entry control checks the membership.", "verifier": "entry control",
                                 "verifier_question": "membership: Do you belong to a group?",
-                                "facts": "- membership valid", "sectors": "47", "references": "- https://example.org/source"})
+                                "facts": "- membership valid", "sectors": "47 · Retail trade, except of motor vehicles and motorcycles, Other (name it in the summary)", "references": "- https://example.org/source"})
         fm, text = self.convert({"number": 12, "title": "[Use case] Check entitlement at entry", "body": body,
                                  "labels": [{"name": "use-case"}, {"name": "accepted"}]})
         self.assertEqual(fm["id"], "check-entitlement-at-entry")
@@ -97,7 +97,7 @@ class Participants(unittest.TestCase):
         self.assertIn("change-entry.yml", e["change_form"])
         self.assertTrue((self.s.instance / "docs" / "entries" / "use-cases" / "shop-entry.md").exists())
         page = self.page("use-cases.md")
-        for x in ("use-case-candidate.yml", "credential-signal.yml", "change-entry.yml", "Project board", "Stage (central)"):
+        for x in ("use-case-candidate.yml", "credential-signal.yml", "change-entry.yml", "Project board", "didas.html"):
             self.assertIn(x, page)
         self.assertIn("new-term.yml", self.page("glossary.md"))
         self.assertIn("new-flow.yml", self.page("trust-flows.md"))

@@ -28,3 +28,4 @@ th { background: var(--grey); }
 .stage { font-family: ui-monospace, monospace; background: var(--grey); padding: 0 .3rem; }
 .open { color: var(--secondary); font-style: italic; }
 @media (max-width: 40rem) { .masthead .bar { flex-wrap: wrap; } }
+.didas-icon { width: 1em; height: 1em; vertical-align: -0.15em; display: inline-block; }

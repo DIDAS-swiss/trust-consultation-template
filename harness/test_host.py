@@ -50,11 +50,15 @@ class HostOrganisation(unittest.TestCase):
         for f in files:
             form = self.s.form(f)
             field = next(x for x in form["body"] if x.get("id") == "scenario")
-            self.assertEqual(field["attributes"]["options"], ["Shop", "Online"], f)
+            self.assertEqual(field["attributes"]["options"], ["Shop", "Online", "Other"], f)
             self.assertTrue(field["validations"]["required"], f)
             notice = form["body"][0]["attributes"]["value"]
             self.assertIn("confidential business information", notice, f)
             self.assertIn("real personal data", notice, f)
+        sectors = next(x for x in self.s.form("use-case.yml")["body"] if x.get("id") == "sectors")
+        self.assertEqual((sectors["type"], sectors["attributes"]["multiple"]), ("dropdown", True))
+        self.assertTrue(any(o.startswith("47 · ") for o in sectors["attributes"]["options"]))
+        self.assertTrue(sectors["attributes"]["options"][-1].startswith("Other"))
         p = self.s.instance / ".github" / "ISSUE_TEMPLATE" / "question.yml"
         p.write_text(p.read_text(encoding="utf-8").replace("Shop", "Other"), encoding="utf-8")
         self.assertTrue(any("question.yml" in e for e in self.s.check()))
@@ -104,7 +108,7 @@ class HostOrganisation(unittest.TestCase):
         e = next(x for x in self.s.data("shared")["use-cases"] if x["id"] == "shop-entry")
         self.assertEqual((e["stage"], e["instance_status"]), ("signal", "in trial"))
         layout = (self.s.instance / "docs" / "_layouts" / "entry.html").read_text(encoding="utf-8")
-        self.assertIn("Stage (central)", layout)
+        self.assertIn("Stage {% include didas.html %}", layout)
         self.assertIn("Status in this instance", layout)
         self.assertEqual(self.s.check(), [])
 
@@ -136,7 +140,7 @@ class HostOrganisation(unittest.TestCase):
         self.assertIn("# new version of the template", (self.s.instance / "scripts" / "lib.py").read_text(encoding="utf-8"))
         self.assertEqual((self.s.instance / "docs" / "index.md").read_text(encoding="utf-8"), index_before)
         self.assertEqual((self.s.instance / "config" / "instance.yml").read_text(encoding="utf-8"), cfg_before)
-        self.assertEqual(self.s.form("question.yml")["body"][1]["attributes"]["options"], ["Shop", "Online"])
+        self.assertEqual(self.s.form("question.yml")["body"][1]["attributes"]["options"], ["Shop", "Online", "Other"])
 
 
 if __name__ == "__main__":

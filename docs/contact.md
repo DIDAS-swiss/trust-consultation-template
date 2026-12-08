@@ -13,7 +13,7 @@ title: Contact
 
 | Action | Form | Where |
 |---|---|---|
-{% for a in i.action_list %}| {{ a.label }} | [open]({{ a.url }}) | {% if a.target == "central" %}central repository{% else %}this instance{% endif %} |
+{% for a in i.action_list %}| {{ a.label }} | [open]({{ a.url }}) | {% if a.target == "central" %}{% include didas.html %} DIDAS repository{% else %}this instance{% endif %} |
 {% endfor %}
 
 The host organisation stores accepted use cases and terms under `contributions/`; from

@@ -65,6 +65,9 @@ def check_config(base):
         t = pathlib.Path(tmp)
         (t / "config").mkdir()
         shutil.copy(lib.root(base) / "config" / "instance.yml", t / "config")
+        if (lib.root(base) / "shared" / "sectors.csv").exists():
+            (t / "shared").mkdir()
+            shutil.copy(lib.root(base) / "shared" / "sectors.csv", t / "shared")
         instance.forms(cfg, t)
         for f in (t / ".github" / "ISSUE_TEMPLATE").iterdir():
             mine = lib.root(base) / ".github" / "ISSUE_TEMPLATE" / f.name
@@ -130,9 +133,9 @@ def check_shared_protection(base, ref, branch):
     paths = changed_paths(base, ref)
     in_shared = [p for p in paths if p.startswith("shared/")]
     if branch == SYNC_BRANCH:
-        other = [p for p in paths if not p.startswith("shared/")]
+        other = [p for p in paths if not p.startswith(("shared/", ".github/ISSUE_TEMPLATE/"))]
         if other:
-            errors.append(f"The sync may change only shared/, but changes: {', '.join(other)}")
+            errors.append(f"The sync may change only shared/ and the issue forms, but changes: {', '.join(other)}")
     elif in_shared:
         errors.append("shared/ changes only through the sync (spec §6.5); changed: " + ", ".join(in_shared)
                       + ". Changes to central entries belong in contributions/ or in the central repository.")

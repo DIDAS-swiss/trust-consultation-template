@@ -14,6 +14,7 @@ body:
     label: Scenario
     options:
     - General
+    - Other
     description: The scenario of the project the contribution refers to.
   validations:
     required: true

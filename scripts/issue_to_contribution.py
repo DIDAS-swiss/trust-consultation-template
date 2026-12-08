@@ -28,6 +28,12 @@ import lib
 NO_RESPONSE = "_No response_"
 
 
+
+def sector_codes(text):
+    """Codes from the sector field: dropdown choices '47 · Retail trade, ...' joined by
+    ', ', or codes typed by hand ('47, 85'). 'Other' is left out."""
+    return re.findall(r"(?:^|[,;]\s*)([A-Z]|\d{2})(?=\s*(?:·|[,;]|$))", (text or "").strip())
+
 def slug(text):
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("Ä", "ae"), ("Ö", "oe"), ("Ü", "ue")):
         text = text.replace(a, b)
@@ -78,7 +84,7 @@ def convert(issue, base=None):
         uid = slug(f.get("title") or issue["title"])
         fm = {"id": uid, "title": f.get("title", ""), "kind": "use-cases", **common,
               "scenario": f.get("scenario", ""),
-              "sectors": [s.strip() for s in re.split(r"[,;\s]+", f.get("sectors", "")) if s.strip()],
+              "sectors": sector_codes(f.get("sectors", "")),
               "verifier": f.get("verifier", ""),
               "verifier_question": (f.get("verifier_question") or "").split(":")[0],
               "facts": lines(f.get("facts")), "credentials": f.get("credentials", ""),
