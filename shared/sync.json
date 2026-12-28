@@ -1,9 +1,9 @@
 {
- "synced": "2026-12-03",
+ "synced": "2026-12-28",
  "versions": {
-  "use_cases": "fce16ec4bab7",
-  "trust_flows": "6c730d47488a",
-  "glossary": "4348adbaa741"
+  "use_cases": "6ce50e0fb79d",
+  "trust_flows": "8ec5f6fe6c32",
+  "glossary": "81966b67947d"
  },
  "count": {
   "use-cases": 0,
